@@ -35,33 +35,34 @@
 }
 
 :root {
-  --background: 220 50% 98%;
-  --foreground: 222 47% 11%;
+  --background: 0 0% 100%;
+  --foreground: 0 50% 10%;
   
   --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
+  --card-foreground: 0 50% 10%;
   
   --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
+  --popover-foreground: 0 50% 10%;
   
-  --primary: 221.2 83.2% 53.3%;
-  --primary-foreground: 210 40% 98%;
+  /* Red Theme */
+  --primary: 0 72% 51%;
+  --primary-foreground: 0 0% 100%;
   
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 0 30% 96%;
+  --secondary-foreground: 0 50% 15%;
   
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
+  --muted: 0 20% 96%;
+  --muted-foreground: 0 30% 45%;
   
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
+  --accent: 0 70% 96%;
+  --accent-foreground: 0 72% 51%;
   
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
   
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 221.2 83.2% 53.3%;
+  --border: 0 30% 90%;
+  --input: 0 30% 90%;
+  --ring: 0 72% 51%;
   
   --radius: 1rem;
 }
@@ -72,7 +73,6 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    /* We'll use a wrapper with the image for the actual background */
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -82,7 +82,7 @@
 
 @layer utilities {
   .glass-panel {
-    @apply bg-white/20 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+    @apply bg-white/20 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_0_rgba(135,31,31,0.07)];
   }
   
   .glass-input {
