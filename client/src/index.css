@@ -36,33 +36,32 @@
 
 :root {
   --background: 0 0% 100%;
-  --foreground: 0 50% 10%;
+  --foreground: 0 0% 100%; /* White text for better readability on dark red */
   
   --card: 0 0% 100%;
-  --card-foreground: 0 50% 10%;
+  --card-foreground: 0 0% 0%;
   
   --popover: 0 0% 100%;
-  --popover-foreground: 0 50% 10%;
+  --popover-foreground: 0 0% 0%;
   
-  /* Red Theme */
   --primary: 0 72% 51%;
   --primary-foreground: 0 0% 100%;
   
-  --secondary: 0 30% 96%;
-  --secondary-foreground: 0 50% 15%;
+  --secondary: 0 0% 100%;
+  --secondary-foreground: 0 72% 51%;
   
-  --muted: 0 20% 96%;
-  --muted-foreground: 0 30% 45%;
+  --muted: 0 0% 100% / 0.1;
+  --muted-foreground: 0 0% 100% / 0.7;
   
-  --accent: 0 70% 96%;
-  --accent-foreground: 0 72% 51%;
+  --accent: 0 0% 100% / 0.2;
+  --accent-foreground: 0 0% 100%;
   
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
   
-  --border: 0 30% 90%;
-  --input: 0 30% 90%;
-  --ring: 0 72% 51%;
+  --border: 0 0% 100% / 0.3;
+  --input: 0 0% 100% / 0.3;
+  --ring: 0 0% 100% / 0.5;
   
   --radius: 1rem;
 }
@@ -76,24 +75,24 @@
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight;
+    @apply font-display tracking-tight text-white;
   }
 }
 
 @layer utilities {
   .glass-panel {
-    @apply bg-white/20 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_0_rgba(135,31,31,0.07)];
+    @apply bg-black/40 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
   }
   
   .glass-input {
-    @apply bg-white/30 backdrop-blur-md border border-white/50 text-foreground placeholder:text-foreground/60 focus:bg-white/50 focus:ring-2 focus:ring-primary/50 transition-all duration-300;
+    @apply bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder:text-white/40 focus:bg-white/20 focus:ring-2 focus:ring-white/30 transition-all duration-300;
   }
   
   .glass-button {
-    @apply bg-primary/80 hover:bg-primary/90 backdrop-blur-md border border-white/20 text-white shadow-[0_4px_12px_0_rgba(0,0,0,0.1)] transition-all duration-300 hover:shadow-[0_6px_16px_0_rgba(0,0,0,0.15)] hover:-translate-y-0.5;
+    @apply bg-red-600/80 hover:bg-red-500/90 backdrop-blur-md border border-white/20 text-white shadow-[0_4px_12px_0_rgba(0,0,0,0.2)] transition-all duration-300 hover:shadow-[0_6px_16px_0_rgba(0,0,0,0.3)] hover:-translate-y-0.5;
   }
   
   .glass-button-outline {
-    @apply bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/50 text-foreground transition-all duration-300;
+    @apply bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/20 text-white transition-all duration-300;
   }
 }
