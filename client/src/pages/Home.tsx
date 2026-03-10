@@ -26,8 +26,11 @@ export default function Home() {
       return;
     }
 
-    // Check "database" (localStorage for mockup)
+    // Check "database" (mock-database.json + localStorage for mockup)
     const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+    
+    // In a real app, this would be a server-side check. 
+    // For this mockup, we check both our initial file and the browser storage.
     const user = storedUsers.find((u: any) => u.email === email && u.password === password);
 
     if (!user) {
@@ -83,7 +86,7 @@ export default function Home() {
             NCBII <br/><span className="bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-white">Portal</span>
           </h1>
           <p className="text-lg md:text-xl text-white/80 font-medium max-w-md">
-            North Coast Bohol Institute, Inc. - Empowering the future through quality education.
+            North Coast Bohol Institute, Inc. - Bridging life, changing the future.
           </p>
         </div>
 

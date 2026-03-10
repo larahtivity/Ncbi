@@ -12,10 +12,10 @@ import TeacherDashboard from "@/pages/TeacherDashboard";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home}/>
-      <Route path="/signup" component={Signup}/>
-      <Route path="/student-dashboard" component={StudentDashboard}/>
-      <Route path="/teacher-dashboard" component={TeacherDashboard}/>
+      <Route path="/" component={Home} />
+      <Route path="/signup" component={Signup} />
+      <Route path="/student-dashboard" component={StudentDashboard} />
+      <Route path="/teacher-dashboard" component={TeacherDashboard} />
       <Route component={NotFound} />
     </Switch>
   );
