@@ -6,23 +6,27 @@ import { Input } from "@/components/ui/input";
 import { Link } from "wouter";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Users, Save, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Users, Save, ShieldCheck, Plus } from "lucide-react";
 
 export default function TeacherDashboard() {
   const { toast } = useToast();
-  const [students, setStudents] = useState([
-    { id: 1, name: "Alice Johnson", grade: "94", attendance: "98" },
-    { id: 2, name: "Bob Smith", grade: "82", attendance: "85" },
-    { id: 3, name: "Charlie Davis", grade: "88", attendance: "92" },
-    { id: 4, name: "Diana Prince", grade: "95", attendance: "100" },
-  ]);
+  const [students, setStudents] = useState([]);
+
+  const addStudent = () => {
+    const newId = students.length > 0 ? Math.max(...students.map(s => s.id)) + 1 : 1;
+    setStudents([...students, { id: newId, name: "", grade: "", attendance: "" }]);
+  };
 
   const updateStudent = (id: number, field: string, value: string) => {
     setStudents(prev => prev.map(s => s.id === id ? { ...s, [field]: value } : s));
   };
 
+  const removeStudent = (id: number) => {
+    setStudents(prev => prev.filter(s => s.id !== id));
+  };
+
   const handleSave = () => {
-    toast({ title: "Records Updated", description: "All student grades and attendance have been saved successfully." });
+    toast({ title: "Records Updated", description: "Class records have been saved successfully." });
   };
 
   return (
@@ -36,9 +40,12 @@ export default function TeacherDashboard() {
         <div className="flex flex-col md:flex-row justify-between items-end gap-4 border-b border-white/20 pb-6">
           <div>
             <h1 className="text-4xl font-bold font-display">Manage Students</h1>
-            <p className="text-foreground/60">Class Record: Grade 12 - Section A (NCBII)</p>
+            <p className="text-foreground/60">Class Record: NCBII Faculty Portal</p>
           </div>
-          <Button onClick={handleSave} className="glass-button gap-2 px-8 h-12 rounded-xl font-bold shadow-lg"><Save size={18}/> Save All Changes</Button>
+          <div className="flex gap-4">
+            <Button onClick={addStudent} variant="outline" className="glass-button-outline gap-2 px-6 h-12 rounded-xl font-bold"><Plus size={18}/> Add Student</Button>
+            <Button onClick={handleSave} className="glass-button gap-2 px-8 h-12 rounded-xl font-bold shadow-lg"><Save size={18}/> Save All Changes</Button>
+          </div>
         </div>
 
         <Card className="glass-panel border-0 rounded-[2rem] overflow-hidden shadow-2xl">
@@ -47,42 +54,58 @@ export default function TeacherDashboard() {
             <span className="text-xs font-bold uppercase tracking-widest text-foreground/40">Authorized Access Only</span>
           </CardHeader>
           <CardContent className="p-0">
-            <Table>
-              <TableHeader className="bg-white/5">
-                <TableRow className="border-white/10 hover:bg-transparent">
-                  <TableHead className="w-[300px] h-14 px-8 font-bold">Student Name</TableHead>
-                  <TableHead className="text-center font-bold">Grade (%)</TableHead>
-                  <TableHead className="text-center font-bold">Attendance (%)</TableHead>
-                  <TableHead className="text-right px-8 font-bold">Quick Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {students.map((s) => (
-                  <TableRow key={s.id} className="border-white/10 hover:bg-white/5 transition-all h-20">
-                    <TableCell className="px-8 font-semibold text-lg">{s.name}</TableCell>
-                    <TableCell className="text-center">
-                      <Input 
-                        type="number" 
-                        value={s.grade} 
-                        onChange={(e) => updateStudent(s.id, 'grade', e.target.value)}
-                        className="glass-input w-24 mx-auto text-center font-bold text-primary h-10 rounded-lg text-lg"
-                      />
-                    </TableCell>
-                    <TableCell className="text-center">
-                      <Input 
-                        type="number" 
-                        value={s.attendance} 
-                        onChange={(e) => updateStudent(s.id, 'attendance', e.target.value)}
-                        className="glass-input w-24 mx-auto text-center font-bold text-green-600 h-10 rounded-lg text-lg"
-                      />
-                    </TableCell>
-                    <TableCell className="text-right px-8">
-                      <Button variant="ghost" size="sm" className="glass-button-outline rounded-lg hover:bg-white/20">History</Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+            {students.length === 0 ? (
+                <div className="p-20 text-center">
+                    <p className="text-white/40 italic mb-4 text-lg">No students in your list yet.</p>
+                    <Button onClick={addStudent} variant="link" className="text-primary font-bold">Click here to add your first student</Button>
+                </div>
+            ) : (
+                <Table>
+                <TableHeader className="bg-white/5">
+                    <TableRow className="border-white/10 hover:bg-transparent">
+                    <TableHead className="w-[300px] h-14 px-8 font-bold">Student Name</TableHead>
+                    <TableHead className="text-center font-bold">Grade (%)</TableHead>
+                    <TableHead className="text-center font-bold">Attendance (%)</TableHead>
+                    <TableHead className="text-right px-8 font-bold">Actions</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {students.map((s) => (
+                    <TableRow key={s.id} className="border-white/10 hover:bg-white/5 transition-all h-20">
+                        <TableCell className="px-8">
+                            <Input 
+                                placeholder="Enter Name"
+                                value={s.name}
+                                onChange={(e) => updateStudent(s.id, 'name', e.target.value)}
+                                className="glass-input h-10 rounded-lg font-semibold"
+                            />
+                        </TableCell>
+                        <TableCell className="text-center">
+                        <Input 
+                            type="number" 
+                            placeholder="0"
+                            value={s.grade} 
+                            onChange={(e) => updateStudent(s.id, 'grade', e.target.value)}
+                            className="glass-input w-24 mx-auto text-center font-bold text-primary h-10 rounded-lg text-lg"
+                        />
+                        </TableCell>
+                        <TableCell className="text-center">
+                        <Input 
+                            type="number" 
+                            placeholder="0"
+                            value={s.attendance} 
+                            onChange={(e) => updateStudent(s.id, 'attendance', e.target.value)}
+                            className="glass-input w-24 mx-auto text-center font-bold text-green-600 h-10 rounded-lg text-lg"
+                        />
+                        </TableCell>
+                        <TableCell className="text-right px-8">
+                        <Button variant="ghost" size="sm" onClick={() => removeStudent(s.id)} className="text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded-lg">Remove</Button>
+                        </TableCell>
+                    </TableRow>
+                    ))}
+                </TableBody>
+                </Table>
+            )}
           </CardContent>
         </Card>
       </main>
