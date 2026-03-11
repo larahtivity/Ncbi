@@ -86,7 +86,7 @@ export default function Home() {
             NCBII <br/><span className="bg-clip-text text-transparent bg-gradient-to-r from-red-400 to-white">Portal</span>
           </h1>
           <p className="text-lg md:text-xl text-white/80 font-medium max-w-md">
-            North Coast Bohol Institute, Inc. - Bridging life, changing the future.
+            North Coast Bohol Institute, Inc. - Changing Lives, Bridging the Future.
           </p>
         </div>
 
