@@ -7,15 +7,27 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Signup from "@/pages/Signup";
 import StudentDashboard from "@/pages/StudentDashboard";
+import StudentProfile from "@/pages/StudentProfile";
+import StudentGrades from "@/pages/StudentGrades";
+import StudentAttendance from "@/pages/StudentAttendance";
 import TeacherDashboard from "@/pages/TeacherDashboard";
+import TeacherProfile from "@/pages/TeacherProfile";
+import TeacherGradeManagement from "@/pages/TeacherGradeManagement";
+import TeacherAttendanceManagement from "@/pages/TeacherAttendanceManagement";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/signup" component={Signup} />
-      <Route path="/student-dashboard" component={StudentDashboard} />
-      <Route path="/teacher-dashboard" component={TeacherDashboard} />
+      <Route path="/" component={Home}/>
+      <Route path="/signup" component={Signup}/>
+      <Route path="/student-dashboard" component={StudentDashboard}/>
+      <Route path="/student-profile" component={StudentProfile}/>
+      <Route path="/student-grades" component={StudentGrades}/>
+      <Route path="/student-attendance" component={StudentAttendance}/>
+      <Route path="/teacher-dashboard" component={TeacherDashboard}/>
+      <Route path="/teacher-profile" component={TeacherProfile}/>
+      <Route path="/teacher-grade-management" component={TeacherGradeManagement}/>
+      <Route path="/teacher-attendance-management" component={TeacherAttendanceManagement}/>
       <Route component={NotFound} />
     </Switch>
   );
