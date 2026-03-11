@@ -10,46 +10,61 @@ import { ArrowLeft, Users, Save, ShieldCheck, Plus, Trash2 } from "lucide-react"
 export default function TeacherDashboard() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("students");
-  const [students, setStudents] = useState([]);
+  const [students, setStudents] = useState(() => {
+    const saved = localStorage.getItem("teacher_students");
+    return saved ? JSON.parse(saved) : [];
+  });
 
   const addStudent = () => {
     const newId = students.length > 0 ? Math.max(...students.map(s => s.id)) + 1 : 1;
-    setStudents([...students, { id: newId, name: "", idNumber: "", grades: [], attendance: [] }]);
+    const updatedStudents = [...students, { id: newId, name: "", idNumber: "", grades: [], attendance: [] }];
+    setStudents(updatedStudents);
+    localStorage.setItem("teacher_students", JSON.stringify(updatedStudents));
   };
 
   const updateStudent = (id: number, field: string, value: string) => {
-    setStudents(prev => prev.map(s => s.id === id ? { ...s, [field]: value } : s));
+    const updatedStudents = students.map(s => s.id === id ? { ...s, [field]: value } : s);
+    setStudents(updatedStudents);
+    localStorage.setItem("teacher_students", JSON.stringify(updatedStudents));
   };
 
   const addGradeToStudent = (studentId: number) => {
-    setStudents(prev => prev.map(s => 
+    const updatedStudents = students.map(s => 
       s.id === studentId 
         ? { ...s, grades: [...s.grades, { id: Math.random(), subject: "", code: "", grade: "" }] }
         : s
-    ));
+    );
+    setStudents(updatedStudents);
+    localStorage.setItem("teacher_students", JSON.stringify(updatedStudents));
   };
 
   const updateStudentGrade = (studentId: number, gradeId: number, field: string, value: string) => {
-    setStudents(prev => prev.map(s =>
+    const updatedStudents = students.map(s =>
       s.id === studentId
         ? { 
             ...s, 
             grades: s.grades.map(g => g.id === gradeId ? { ...g, [field]: value } : g)
           }
         : s
-    ));
+    );
+    setStudents(updatedStudents);
+    localStorage.setItem("teacher_students", JSON.stringify(updatedStudents));
   };
 
   const removeStudentGrade = (studentId: number, gradeId: number) => {
-    setStudents(prev => prev.map(s =>
+    const updatedStudents = students.map(s =>
       s.id === studentId
         ? { ...s, grades: s.grades.filter(g => g.id !== gradeId) }
         : s
-    ));
+    );
+    setStudents(updatedStudents);
+    localStorage.setItem("teacher_students", JSON.stringify(updatedStudents));
   };
 
   const removeStudent = (id: number) => {
-    setStudents(prev => prev.filter(s => s.id !== id));
+    const updatedStudents = students.filter(s => s.id !== id);
+    setStudents(updatedStudents);
+    localStorage.setItem("teacher_students", JSON.stringify(updatedStudents));
   };
 
   const handleSave = () => {

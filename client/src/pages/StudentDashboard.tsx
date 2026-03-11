@@ -8,33 +8,51 @@ import { ArrowLeft, User, GraduationCap, Calendar, BookOpen } from "lucide-react
 
 export default function StudentDashboard() {
   const [activeTab, setActiveTab] = useState("grades");
-  const [grades, setGrades] = useState([]);
-  const [attendance, setAttendance] = useState([]);
+  const [grades, setGrades] = useState(() => {
+    const saved = localStorage.getItem("student_grades");
+    return saved ? JSON.parse(saved) : [];
+  });
+  const [attendance, setAttendance] = useState(() => {
+    const saved = localStorage.getItem("student_attendance");
+    return saved ? JSON.parse(saved) : [];
+  });
 
   const addGrade = () => {
     const newId = grades.length > 0 ? Math.max(...grades.map(g => g.id)) + 1 : 1;
-    setGrades([...grades, { id: newId, subject: "", code: "", grade: "", semester: "" }]);
+    const updatedGrades = [...grades, { id: newId, subject: "", code: "", grade: "", semester: "" }];
+    setGrades(updatedGrades);
+    localStorage.setItem("student_grades", JSON.stringify(updatedGrades));
   };
 
   const addAttendance = () => {
     const newId = attendance.length > 0 ? Math.max(...attendance.map(a => a.id)) + 1 : 1;
-    setAttendance([...attendance, { id: newId, subject: "", present: "", total: "", percentage: "" }]);
+    const updatedAttendance = [...attendance, { id: newId, subject: "", present: "", total: "", percentage: "" }];
+    setAttendance(updatedAttendance);
+    localStorage.setItem("student_attendance", JSON.stringify(updatedAttendance));
   };
 
   const updateGrade = (id: number, field: string, value: string) => {
-    setGrades(prev => prev.map(g => g.id === id ? { ...g, [field]: value } : g));
+    const updatedGrades = grades.map(g => g.id === id ? { ...g, [field]: value } : g);
+    setGrades(updatedGrades);
+    localStorage.setItem("student_grades", JSON.stringify(updatedGrades));
   };
 
   const updateAttendance = (id: number, field: string, value: string) => {
-    setAttendance(prev => prev.map(a => a.id === id ? { ...a, [field]: value } : a));
+    const updatedAttendance = attendance.map(a => a.id === id ? { ...a, [field]: value } : a);
+    setAttendance(updatedAttendance);
+    localStorage.setItem("student_attendance", JSON.stringify(updatedAttendance));
   };
 
   const removeGrade = (id: number) => {
-    setGrades(prev => prev.filter(g => g.id !== id));
+    const updatedGrades = grades.filter(g => g.id !== id);
+    setGrades(updatedGrades);
+    localStorage.setItem("student_grades", JSON.stringify(updatedGrades));
   };
 
   const removeAttendance = (id: number) => {
-    setAttendance(prev => prev.filter(a => a.id !== id));
+    const updatedAttendance = attendance.filter(a => a.id !== id);
+    setAttendance(updatedAttendance);
+    localStorage.setItem("student_attendance", JSON.stringify(updatedAttendance));
   };
 
   return (
