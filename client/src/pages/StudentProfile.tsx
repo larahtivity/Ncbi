@@ -5,16 +5,23 @@ import { Input } from "@/components/ui/input";
 import { Link } from "wouter";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, User, Upload, Save } from "lucide-react";
+import { ArrowLeft, User, Upload, Save, Lock, Eye, EyeOff } from "lucide-react";
 
 export default function StudentProfile() {
   const { toast } = useToast();
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [currentPasswordInput, setCurrentPasswordInput] = useState("");
+  const [newPasswordInput, setNewPasswordInput] = useState("");
+
   const [profile, setProfile] = useState(() => {
     const saved = localStorage.getItem("student_profile");
+    const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
+    
     return saved ? JSON.parse(saved) : {
-      name: "",
-      email: "",
-      idNumber: "",
+      name: currentUser.name || "",
+      email: currentUser.email || "",
+      idNumber: currentUser.idNumber || "",
       campus: "",
       college: "",
       course: "",
@@ -24,6 +31,29 @@ export default function StudentProfile() {
       photo: null
     };
   });
+
+  const handleChangePassword = () => {
+      const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
+      if (currentPasswordInput !== currentUser.password) {
+          toast({ title: "Error", description: "Current password is incorrect.", variant: "destructive" });
+          return;
+      }
+      if (!newPasswordInput) {
+          toast({ title: "Error", description: "New password cannot be empty.", variant: "destructive" });
+          return;
+      }
+      
+      const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+      const updatedUsers = storedUsers.map((u: any) => u.email === currentUser.email ? { ...u, password: newPasswordInput } : u);
+      localStorage.setItem("ncbii_users", JSON.stringify(updatedUsers));
+      
+      currentUser.password = newPasswordInput;
+      localStorage.setItem("current_user", JSON.stringify(currentUser));
+      
+      toast({ title: "Success", description: "Password changed successfully." });
+      setCurrentPasswordInput("");
+      setNewPasswordInput("");
+  };
 
   const updateProfile = (field: string, value: string) => {
     const updated = { ...profile, [field]: value };
@@ -91,7 +121,7 @@ export default function StudentProfile() {
                 </div>
                 <div>
                   <label className="text-white/60 text-sm block mb-2">Email</label>
-                  <Input value={profile.email} onChange={(e) => updateProfile('email', e.target.value)} placeholder="Enter your email" className="glass-input h-12 rounded-lg" />
+                  <Input disabled value={profile.email} onChange={(e) => updateProfile('email', e.target.value)} placeholder="Enter your email" className="glass-input h-12 rounded-lg opacity-50 cursor-not-allowed" />
                 </div>
                 <div>
                   <label className="text-white/60 text-sm block mb-2">ID Number</label>
@@ -122,6 +152,34 @@ export default function StudentProfile() {
                   <Input value={profile.semester} onChange={(e) => updateProfile('semester', e.target.value)} placeholder="Semester" className="glass-input h-12 rounded-lg" />
                 </div>
               </div>
+            </div>
+
+            {/* Change Password Section */}
+            <div className="space-y-6 border-t border-white/10 pt-8">
+              <h3 className="text-xl font-bold text-white flex items-center gap-2"><Lock size={20}/> Security</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+                <div>
+                  <label className="text-white/60 text-sm block mb-2">Current Password</label>
+                  <div className="relative">
+                    <Input value={currentPasswordInput} onChange={(e) => setCurrentPasswordInput(e.target.value)} type={showCurrentPassword ? "text" : "password"} placeholder="Enter current password" className="glass-input h-12 rounded-lg pr-12" />
+                    <button type="button" onClick={() => setShowCurrentPassword(!showCurrentPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors">
+                      {showCurrentPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label className="text-white/60 text-sm block mb-2">New Password</label>
+                  <div className="relative">
+                    <Input value={newPasswordInput} onChange={(e) => setNewPasswordInput(e.target.value)} type={showNewPassword ? "text" : "password"} placeholder="Enter new password" className="glass-input h-12 rounded-lg pr-12" />
+                    <button type="button" onClick={() => setShowNewPassword(!showNewPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors">
+                      {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <Button onClick={handleChangePassword} className="glass-button px-6 py-2 rounded-lg font-bold">
+                Update Password
+              </Button>
             </div>
           </CardContent>
         </Card>

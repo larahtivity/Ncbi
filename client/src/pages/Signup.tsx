@@ -25,8 +25,9 @@ export default function Signup() {
       return;
     }
     
-    // Mockup database storage
-    const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+    // Mockup database storage - Get existing users OR initialize empty array
+    const storedUsersString = localStorage.getItem("ncbii_users");
+    const storedUsers = storedUsersString ? JSON.parse(storedUsersString) : [];
     
     if (storedUsers.some((u: any) => u.email === email)) {
         toast({

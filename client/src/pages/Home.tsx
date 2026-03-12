@@ -35,8 +35,8 @@ export default function Home() {
 
     if (!user) {
       toast({
-        title: "Account Not Found",
-        description: "This account is not registered. Please create an account first.",
+        title: "Account Not Found or Incorrect Password",
+        description: "Please check your email and password, or create an account.",
         variant: "destructive",
       });
       return;
@@ -51,6 +51,9 @@ export default function Home() {
           return;
     }
     
+    // Save current logged in user
+    localStorage.setItem("current_user", JSON.stringify(user));
+
     if (user.role === "teacher") {
       toast({ title: "Welcome back, Professor!", description: "Accessing teacher dashboard." });
       setLocation("/teacher-dashboard");
@@ -120,7 +123,28 @@ export default function Home() {
                 <Input id="email" type="email" placeholder="email@ncbii.edu" className="glass-input h-14 rounded-xl text-lg" value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/80 pl-1" htmlFor="password">Password</label>
+                <div className="flex justify-between items-center pl-1 pr-2">
+                  <label className="text-sm font-medium text-white/80" htmlFor="password">Password</label>
+                  <button 
+                    type="button"
+                    onClick={() => {
+                        if(!email) {
+                            toast({ title: "Email required", description: "Please enter your email to reset password", variant: "destructive" });
+                            return;
+                        }
+                        const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+                        const userExists = storedUsers.find((u: any) => u.email === email);
+                        if (!userExists) {
+                            toast({ title: "Account not found", description: "No account found with this email", variant: "destructive" });
+                            return;
+                        }
+                        toast({ title: "Reset link sent", description: "A password reset link has been sent to your email." });
+                    }}
+                    className="text-xs text-red-400 hover:text-red-300 font-medium transition-colors"
+                  >
+                    Forgot Password?
+                  </button>
+                </div>
                 <div className="relative">
                     <Input 
                         id="password" 
