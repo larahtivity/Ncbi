@@ -29,10 +29,10 @@ export default function Signup() {
     const storedUsersString = localStorage.getItem("ncbii_users");
     const storedUsers = storedUsersString ? JSON.parse(storedUsersString) : [];
     
-    if (storedUsers.some((u: any) => u.email === email)) {
+    if (storedUsers.some((u: any) => u.email === email && u.role === role)) {
         toast({
             title: "Account exists",
-            description: "An account with this email already exists. Please log in.",
+            description: "An account with this email and role already exists. Please log in.",
             variant: "destructive",
         });
         return;

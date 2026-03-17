@@ -129,27 +129,93 @@ export default function StudentProfile() {
                 </div>
                 <div>
                   <label className="text-white/60 text-sm block mb-2">Campus</label>
-                  <Input value={profile.campus} onChange={(e) => updateProfile('campus', e.target.value)} placeholder="Campus name" className="glass-input h-12 rounded-lg" />
+                  <Input disabled value="NCBII Talibon" className="glass-input h-12 rounded-lg opacity-50 cursor-not-allowed text-white font-semibold" />
                 </div>
                 <div>
-                  <label className="text-white/60 text-sm block mb-2">College</label>
-                  <Input value={profile.college} onChange={(e) => updateProfile('college', e.target.value)} placeholder="College" className="glass-input h-12 rounded-lg" />
+                  <label className="text-white/60 text-sm block mb-2">Type of Education</label>
+                  <select 
+                    value={profile.college} 
+                    onChange={(e) => {
+                      updateProfile('college', e.target.value);
+                      updateProfile('course', ''); // Reset course when type changes
+                      updateProfile('semester', ''); // Reset semester when type changes
+                    }} 
+                    className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white focus:bg-white/20 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                  >
+                    <option value="" disabled className="text-black">Select Type</option>
+                    <option value="JHS" className="text-black">Junior High School (JHS)</option>
+                    <option value="SHS" className="text-black">Senior High School (SHS)</option>
+                    <option value="College" className="text-black">College</option>
+                  </select>
                 </div>
                 <div>
-                  <label className="text-white/60 text-sm block mb-2">Course</label>
-                  <Input value={profile.course} onChange={(e) => updateProfile('course', e.target.value)} placeholder="Course name" className="glass-input h-12 rounded-lg" />
+                  <label className="text-white/60 text-sm block mb-2">Course / Strand</label>
+                  {profile.college === 'JHS' ? (
+                    <Input disabled value="N/A" className="glass-input h-12 rounded-lg opacity-50 cursor-not-allowed" />
+                  ) : profile.college === 'SHS' ? (
+                    <select 
+                      value={profile.course} 
+                      onChange={(e) => updateProfile('course', e.target.value)} 
+                      className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white focus:bg-white/20 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                    >
+                      <option value="" disabled className="text-black">Select Strand</option>
+                      <option value="TVL-ICT" className="text-black">TVL-ICT</option>
+                      <option value="STEM" className="text-black">STEM</option>
+                      <option value="HUMMS" className="text-black">HUMMS</option>
+                      <option value="Other" className="text-black">Other</option>
+                    </select>
+                  ) : profile.college === 'College' ? (
+                    <select 
+                      value={profile.course} 
+                      onChange={(e) => updateProfile('course', e.target.value)} 
+                      className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white focus:bg-white/20 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                    >
+                      <option value="" disabled className="text-black">Select Course</option>
+                      <option value="BSIS" className="text-black">BSIS</option>
+                      <option value="BTLED-ICT" className="text-black">BTLED-ICT</option>
+                      <option value="DIT" className="text-black">DIT</option>
+                    </select>
+                  ) : (
+                    <Input disabled value="Select Education Type First" className="glass-input h-12 rounded-lg opacity-50 cursor-not-allowed" />
+                  )}
+                  {profile.college === 'SHS' && profile.course === 'Other' && (
+                    <Input 
+                      className="glass-input h-12 rounded-lg mt-2" 
+                      placeholder="Please specify your strand" 
+                    />
+                  )}
                 </div>
                 <div>
                   <label className="text-white/60 text-sm block mb-2">Learning Modality</label>
                   <Input value={profile.learningModality} onChange={(e) => updateProfile('learningModality', e.target.value)} placeholder="Learning modality" className="glass-input h-12 rounded-lg" />
                 </div>
                 <div>
-                  <label className="text-white/60 text-sm block mb-2">Curriculum</label>
-                  <Input value={profile.curriculum} onChange={(e) => updateProfile('curriculum', e.target.value)} placeholder="Curriculum" className="glass-input h-12 rounded-lg" />
-                </div>
-                <div>
                   <label className="text-white/60 text-sm block mb-2">Semester</label>
-                  <Input value={profile.semester} onChange={(e) => updateProfile('semester', e.target.value)} placeholder="Semester" className="glass-input h-12 rounded-lg" />
+                  {(profile.college === 'JHS' || profile.college === 'SHS') ? (
+                    <select 
+                      value={profile.semester} 
+                      onChange={(e) => updateProfile('semester', e.target.value)} 
+                      className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white focus:bg-white/20 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                    >
+                      <option value="" disabled className="text-black">Select Grading Period</option>
+                      <option value="1st" className="text-black">1st Grading</option>
+                      <option value="2nd" className="text-black">2nd Grading</option>
+                      <option value="3rd" className="text-black">3rd Grading</option>
+                      <option value="4th" className="text-black">4th Grading</option>
+                    </select>
+                  ) : profile.college === 'College' ? (
+                    <select 
+                      value={profile.semester} 
+                      onChange={(e) => updateProfile('semester', e.target.value)} 
+                      className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white focus:bg-white/20 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                    >
+                      <option value="" disabled className="text-black">Select Semester</option>
+                      <option value="1st" className="text-black">1st Semester</option>
+                      <option value="2nd" className="text-black">2nd Semester</option>
+                    </select>
+                  ) : (
+                    <Input disabled value="Select Education Type First" className="glass-input h-12 rounded-lg opacity-50 cursor-not-allowed" />
+                  )}
                 </div>
               </div>
             </div>

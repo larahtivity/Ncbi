@@ -31,24 +31,15 @@ export default function Home() {
     
     // In a real app, this would be a server-side check. 
     // For this mockup, we check both our initial file and the browser storage.
-    const user = storedUsers.find((u: any) => u.email === email && u.password === password);
+    const user = storedUsers.find((u: any) => u.email === email && u.password === password && u.role === loginRole);
 
     if (!user) {
       toast({
         title: "Account Not Found or Incorrect Password",
-        description: "Please check your email and password, or create an account.",
+        description: "Please check your email, password, and selected role.",
         variant: "destructive",
       });
       return;
-    }
-
-    if (user.role !== loginRole) {
-        toast({
-            title: "Incorrect Portal",
-            description: `This account is registered as a ${user.role}. Please use the ${user.role} login button.`,
-            variant: "destructive",
-          });
-          return;
     }
     
     // Save current logged in user
@@ -72,6 +63,17 @@ export default function Home() {
         </div>
         
         <div className="flex gap-4">
+          <Button 
+            variant="ghost" 
+            className="text-white/60 hover:text-red-400"
+            onClick={() => {
+              localStorage.removeItem("ncbii_users");
+              localStorage.removeItem("current_user");
+              toast({ title: "Data Cleared", description: "All test accounts have been wiped." });
+            }}
+          >
+            Clear Data
+          </Button>
           <Link href="/signup">
             <Button className="glass-button rounded-xl font-medium">
               Create Account
