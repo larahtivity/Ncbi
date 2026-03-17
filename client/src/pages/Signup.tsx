@@ -38,15 +38,31 @@ export default function Signup() {
         return;
     }
 
-    const newUser = { name, email, password, role };
+    const newUser = { 
+        name, 
+        email, 
+        password, 
+        role, 
+        idNumber: `ID-${Math.floor(Math.random() * 10000)}`, // Auto generate ID
+        // Add default specific fields to prevent undefined errors
+        college: "",
+        course: "",
+        semester: "" 
+    };
     localStorage.setItem("ncbii_users", JSON.stringify([...storedUsers, newUser]));
 
     toast({
       title: "Account Created!",
-      description: `Welcome to NCBII, ${name}! You can now log in.`,
+      description: `Welcome to NCBII, ${name}! Please complete your profile.`,
     });
     
-    setTimeout(() => setLocation("/"), 1500);
+    // Automatically log them in
+    localStorage.setItem("current_user", JSON.stringify(newUser));
+
+    setTimeout(() => {
+        if (role === "student") setLocation("/student-profile");
+        else setLocation("/teacher-profile");
+    }, 1500);
   };
 
   return (

@@ -15,14 +15,14 @@ export default function StudentProfile() {
   const [newPasswordInput, setNewPasswordInput] = useState("");
 
   const [profile, setProfile] = useState(() => {
-    const saved = localStorage.getItem("student_profile");
     const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
+    const saved = localStorage.getItem(`student_profile_${currentUser.email}`);
     
     return saved ? JSON.parse(saved) : {
       name: currentUser.name || "",
       email: currentUser.email || "",
       idNumber: currentUser.idNumber || "",
-      campus: "",
+      campus: "NCBII Talibon",
       college: "",
       course: "",
       learningModality: "",
@@ -56,9 +56,26 @@ export default function StudentProfile() {
   };
 
   const updateProfile = (field: string, value: string) => {
+    const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
     const updated = { ...profile, [field]: value };
     setProfile(updated);
-    localStorage.setItem("student_profile", JSON.stringify(updated));
+    localStorage.setItem(`student_profile_${currentUser.email}`, JSON.stringify(updated));
+
+    // Update in users array so teachers can see it
+    const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+    const updatedUsers = storedUsers.map((u: any) => u.email === currentUser.email ? { ...u, profile: updated } : u);
+    localStorage.setItem("ncbii_users", JSON.stringify(updatedUsers));
+  };
+
+  const updateMultipleFields = (updates: any) => {
+    const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
+    const updated = { ...profile, ...updates };
+    setProfile(updated);
+    localStorage.setItem(`student_profile_${currentUser.email}`, JSON.stringify(updated));
+
+    const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+    const updatedUsers = storedUsers.map((u: any) => u.email === currentUser.email ? { ...u, profile: updated } : u);
+    localStorage.setItem("ncbii_users", JSON.stringify(updatedUsers));
   };
 
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -66,9 +83,15 @@ export default function StudentProfile() {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
+        const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
         const updated = { ...profile, photo: reader.result };
         setProfile(updated);
-        localStorage.setItem("student_profile", JSON.stringify(updated));
+        localStorage.setItem(`student_profile_${currentUser.email}`, JSON.stringify(updated));
+        
+        const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+        const updatedUsers = storedUsers.map((u: any) => u.email === currentUser.email ? { ...u, profile: updated } : u);
+        localStorage.setItem("ncbii_users", JSON.stringify(updatedUsers));
+
         toast({ title: "Photo updated", description: "Your profile photo has been saved." });
       };
       reader.readAsDataURL(file);
@@ -76,7 +99,19 @@ export default function StudentProfile() {
   };
 
   const handleSave = () => {
-    localStorage.setItem("student_profile", JSON.stringify(profile));
+    const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
+    localStorage.setItem(`student_profile_${currentUser.email}`, JSON.stringify(profile));
+    
+    // Make sure we update the current user object with the latest profile fields
+    currentUser.college = profile.college;
+    currentUser.course = profile.course;
+    currentUser.semester = profile.semester;
+    localStorage.setItem("current_user", JSON.stringify(currentUser));
+    
+    const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+    const updatedUsers = storedUsers.map((u: any) => u.email === currentUser.email ? { ...u, profile: profile, college: profile.college, course: profile.course, semester: profile.semester } : u);
+    localStorage.setItem("ncbii_users", JSON.stringify(updatedUsers));
+    
     toast({ title: "Profile Saved", description: "Your profile has been updated successfully." });
   };
 
@@ -134,13 +169,15 @@ export default function StudentProfile() {
                 <div>
                   <label className="text-white/60 text-sm block mb-2">Type of Education</label>
                   <select 
-                    value={profile.college} 
+                    value={profile.college || ""} 
                     onChange={(e) => {
-                      updateProfile('college', e.target.value);
-                      updateProfile('course', ''); // Reset course when type changes
-                      updateProfile('semester', ''); // Reset semester when type changes
+                      updateMultipleFields({
+                        college: e.target.value,
+                        course: '',
+                        semester: ''
+                      });
                     }} 
-                    className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white focus:bg-white/20 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                    className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
                   >
                     <option value="" disabled className="text-black">Select Type</option>
                     <option value="JHS" className="text-black">Junior High School (JHS)</option>
@@ -154,9 +191,9 @@ export default function StudentProfile() {
                     <Input disabled value="N/A" className="glass-input h-12 rounded-lg opacity-50 cursor-not-allowed" />
                   ) : profile.college === 'SHS' ? (
                     <select 
-                      value={profile.course} 
+                      value={profile.course || ""} 
                       onChange={(e) => updateProfile('course', e.target.value)} 
-                      className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white focus:bg-white/20 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                      className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
                     >
                       <option value="" disabled className="text-black">Select Strand</option>
                       <option value="TVL-ICT" className="text-black">TVL-ICT</option>
@@ -166,9 +203,9 @@ export default function StudentProfile() {
                     </select>
                   ) : profile.college === 'College' ? (
                     <select 
-                      value={profile.course} 
+                      value={profile.course || ""} 
                       onChange={(e) => updateProfile('course', e.target.value)} 
-                      className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white focus:bg-white/20 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                      className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
                     >
                       <option value="" disabled className="text-black">Select Course</option>
                       <option value="BSIS" className="text-black">BSIS</option>
@@ -193,9 +230,9 @@ export default function StudentProfile() {
                   <label className="text-white/60 text-sm block mb-2">Semester</label>
                   {(profile.college === 'JHS' || profile.college === 'SHS') ? (
                     <select 
-                      value={profile.semester} 
+                      value={profile.semester || ""} 
                       onChange={(e) => updateProfile('semester', e.target.value)} 
-                      className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white focus:bg-white/20 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                      className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
                     >
                       <option value="" disabled className="text-black">Select Grading Period</option>
                       <option value="1st" className="text-black">1st Grading</option>
@@ -205,9 +242,9 @@ export default function StudentProfile() {
                     </select>
                   ) : profile.college === 'College' ? (
                     <select 
-                      value={profile.semester} 
+                      value={profile.semester || ""} 
                       onChange={(e) => updateProfile('semester', e.target.value)} 
-                      className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white focus:bg-white/20 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                      className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
                     >
                       <option value="" disabled className="text-black">Select Semester</option>
                       <option value="1st" className="text-black">1st Semester</option>

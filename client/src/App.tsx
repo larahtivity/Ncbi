@@ -14,6 +14,7 @@ import TeacherDashboard from "@/pages/TeacherDashboard";
 import TeacherProfile from "@/pages/TeacherProfile";
 import TeacherGradeManagement from "@/pages/TeacherGradeManagement";
 import TeacherAttendanceManagement from "@/pages/TeacherAttendanceManagement";
+import TeacherMyClasses from "@/pages/TeacherMyClasses";
 
 function Router() {
   return (
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/teacher-profile" component={TeacherProfile}/>
       <Route path="/teacher-grade-management" component={TeacherGradeManagement}/>
       <Route path="/teacher-attendance-management" component={TeacherAttendanceManagement}/>
+      <Route path="/teacher-my-classes" component={TeacherMyClasses}/>
       <Route component={NotFound} />
     </Switch>
   );
