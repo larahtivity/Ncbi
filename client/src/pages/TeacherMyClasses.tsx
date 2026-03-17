@@ -419,11 +419,10 @@ export default function TeacherMyClasses() {
                                 <h3 className="font-bold text-white truncate">{student.name}</h3>
                                 <p className="text-xs text-white/60 font-mono mb-2">{student.idNumber}</p>
                                 
-                                <div className="space-y-1">
-                                    {student.college && <p className="text-xs text-white/80"><span className="text-white/40">Type:</span> {student.college}</p>}
-                                    {student.gradeLevel && <p className="text-xs text-white/80"><span className="text-white/40">Level:</span> {student.gradeLevel}</p>}
-                                    {student.course && <p className="text-xs text-white/80"><span className="text-white/40">Course:</span> {student.course}</p>}
-                                    {student.semester && <p className="text-xs text-white/80"><span className="text-white/40">Period:</span> {student.semester}</p>}
+                                <div className="mt-2">
+                                    <p className="text-xs text-white/90 bg-black/40 px-2.5 py-1.5 rounded-md inline-block border border-white/10">
+                                        {[student.college, student.course, student.gradeLevel, student.semester].filter(Boolean).join(" • ") || "No class details"}
+                                    </p>
                                 </div>
                                 
                                 <div className="mt-4 flex gap-2">

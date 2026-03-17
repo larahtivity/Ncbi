@@ -49,12 +49,9 @@ export default function StudentDashboard() {
                     <p className="text-white/80 font-medium mb-2">{profile.idNumber || "No ID Set"}</p>
                     <div className="flex flex-wrap gap-2 mt-2">
                         <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-white font-medium border border-white/10">Campus: {profile.campus || "NCBII Talibon"}</span>
-                        <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-white font-medium border border-white/10">{profile.college || "Type: Not Set"}</span>
-                        {(profile.college === 'JHS' || profile.college === 'SHS' || profile.college === 'College') && profile.gradeLevel && (
-                          <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-white font-medium border border-white/10">{profile.gradeLevel}</span>
-                        )}
-                        <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-white font-medium border border-white/10">{profile.course || "Course: Not Set"}</span>
-                        <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-white font-medium border border-white/10">{profile.semester || "Semester: Not Set"}</span>
+                        <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-white font-medium border border-white/10">
+                            {[profile.college, profile.course, profile.gradeLevel, profile.semester].filter(Boolean).join(" • ") || "Class details not set"}
+                        </span>
                     </div>
                 </div>
             </div>

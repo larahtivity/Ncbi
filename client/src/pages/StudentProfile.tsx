@@ -255,9 +255,11 @@ export default function StudentProfile() {
                     />
                   )}
                 </div>
-                <div>
-                  <label className="text-white/60 text-sm block mb-2">Learning Modality</label>
-                  <Input value={profile.learningModality} onChange={(e) => updateProfile('learningModality', e.target.value)} placeholder="Learning modality" className="glass-input h-12 rounded-lg" />
+                <div className="col-span-1 md:col-span-2">
+                  <label className="text-white/60 text-sm block mb-2">Complete Class Information</label>
+                  <div className="bg-white/5 border border-white/10 rounded-lg h-12 px-4 flex items-center text-white/80 font-medium">
+                    {[profile.college, profile.course, profile.gradeLevel, profile.semester].filter(Boolean).join(" • ") || "Incomplete class details"}
+                  </div>
                 </div>
                 <div>
                   <label className="text-white/60 text-sm block mb-2">Semester</label>
