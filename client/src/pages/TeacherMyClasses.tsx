@@ -15,6 +15,7 @@ export default function TeacherMyClasses() {
   // Filters
   const [search, setSearch] = useState("");
   const [filterCollege, setFilterCollege] = useState("");
+  const [filterGradeLevel, setFilterGradeLevel] = useState("");
   const [filterCourse, setFilterCourse] = useState("");
   const [filterSemester, setFilterSemester] = useState("");
 
@@ -67,6 +68,10 @@ export default function TeacherMyClasses() {
       result = result.filter(s => s.college === filterCollege);
     }
     
+    if (filterGradeLevel) {
+      result = result.filter(s => s.gradeLevel === filterGradeLevel);
+    }
+    
     if (filterCourse) {
       result = result.filter(s => s.course === filterCourse);
     }
@@ -75,8 +80,20 @@ export default function TeacherMyClasses() {
       result = result.filter(s => s.semester === filterSemester);
     }
 
-    setFilteredStudents(result);
-  }, [search, filterCollege, filterCourse, filterSemester, students]);
+    const hasSearch = !!search;
+    const isJHSClass = filterCollege === 'JHS' && filterGradeLevel && filterSemester;
+    const isSHSClass = filterCollege === 'SHS' && filterGradeLevel && filterCourse && filterSemester;
+    const isCollegeClass = filterCollege === 'College' && filterCourse && filterGradeLevel && filterSemester;
+    
+    const isValidClassSelected = isJHSClass || isSHSClass || isCollegeClass;
+
+    // Only show students if a complete class is selected or they are actively searching
+    if (!hasSearch && !isValidClassSelected) {
+        setFilteredStudents([]);
+    } else {
+        setFilteredStudents(result);
+    }
+  }, [search, filterCollege, filterGradeLevel, filterCourse, filterSemester, students]);
 
   const handleAddStudent = (e: React.FormEvent) => {
     e.preventDefault();
@@ -147,7 +164,7 @@ export default function TeacherMyClasses() {
                 </Button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
                 <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" size={18} />
                     <Input 
@@ -160,13 +177,44 @@ export default function TeacherMyClasses() {
 
                 <select 
                     value={filterCollege}
-                    onChange={(e) => { setFilterCollege(e.target.value); setFilterCourse(""); setFilterSemester(""); }}
+                    onChange={(e) => { setFilterCollege(e.target.value); setFilterGradeLevel(""); setFilterCourse(""); setFilterSemester(""); }}
                     className="glass-input h-11 px-3 appearance-none bg-black/40 text-white"
                 >
                     <option value="" className="text-black">All Education Types</option>
                     <option value="JHS" className="text-black">JHS</option>
                     <option value="SHS" className="text-black">SHS</option>
                     <option value="College" className="text-black">College</option>
+                </select>
+
+                <select 
+                    value={filterGradeLevel}
+                    onChange={(e) => setFilterGradeLevel(e.target.value)}
+                    className="glass-input h-11 px-3 appearance-none bg-black/40 text-white"
+                    disabled={!filterCollege}
+                >
+                    <option value="" className="text-black">All Year/Grades</option>
+                    {filterCollege === "JHS" && (
+                        <>
+                            <option value="Grade 7" className="text-black">Grade 7</option>
+                            <option value="Grade 8" className="text-black">Grade 8</option>
+                            <option value="Grade 9" className="text-black">Grade 9</option>
+                            <option value="Grade 10" className="text-black">Grade 10</option>
+                        </>
+                    )}
+                    {filterCollege === "SHS" && (
+                        <>
+                            <option value="Grade 11" className="text-black">Grade 11</option>
+                            <option value="Grade 12" className="text-black">Grade 12</option>
+                        </>
+                    )}
+                    {filterCollege === "College" && (
+                        <>
+                            <option value="1st Year" className="text-black">1st Year</option>
+                            <option value="2nd Year" className="text-black">2nd Year</option>
+                            <option value="3rd Year" className="text-black">3rd Year</option>
+                            <option value="4th Year" className="text-black">4th Year</option>
+                        </>
+                    )}
                 </select>
 
                 <select 
@@ -216,13 +264,13 @@ export default function TeacherMyClasses() {
                 </select>
             </div>
             
-            {(search || filterCollege || filterCourse || filterSemester) && (
+            {(search || filterCollege || filterGradeLevel || filterCourse || filterSemester) && (
                 <div className="flex justify-end">
                     <Button 
                         variant="ghost" 
                         className="text-red-400 hover:text-red-300 text-sm h-8"
                         onClick={() => {
-                            setSearch(""); setFilterCollege(""); setFilterCourse(""); setFilterSemester("");
+                            setSearch(""); setFilterCollege(""); setFilterGradeLevel(""); setFilterCourse(""); setFilterSemester("");
                         }}
                     >
                         Clear Filters
@@ -390,6 +438,16 @@ export default function TeacherMyClasses() {
                         </CardContent>
                     </Card>
                 ))
+            ) : (!search && !(
+                (filterCollege === 'JHS' && filterGradeLevel && filterSemester) ||
+                (filterCollege === 'SHS' && filterGradeLevel && filterCourse && filterSemester) ||
+                (filterCollege === 'College' && filterGradeLevel && filterCourse && filterSemester)
+            )) ? (
+                <div className="col-span-full py-12 text-center text-white/50 bg-black/20 rounded-2xl border border-white/5 border-dashed">
+                    <BookOpen size={48} className="mx-auto mb-4 opacity-20" />
+                    <p className="text-lg font-medium">Select a complete class to view students</p>
+                    <p className="text-sm">Choose Education Type, Year/Grade, Course/Strand, and Semester to load the roster.</p>
+                </div>
             ) : (
                 <div className="col-span-full py-12 text-center text-white/50 bg-black/20 rounded-2xl border border-white/5 border-dashed">
                     <User size={48} className="mx-auto mb-4 opacity-20" />
