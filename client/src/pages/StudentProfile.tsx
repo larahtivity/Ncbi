@@ -188,31 +188,36 @@ export default function StudentProfile() {
                     <option value="College" className="text-black">College</option>
                   </select>
                 </div>
-                {(profile.college === 'JHS' || profile.college === 'SHS') && (
-                  <div>
-                    <label className="text-white/60 text-sm block mb-2">Grade Level</label>
-                    <select 
-                      value={profile.gradeLevel || ""} 
-                      onChange={(e) => updateProfile('gradeLevel', e.target.value)} 
-                      className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
-                    >
-                      <option value="" disabled className="text-black">Select Grade</option>
-                      {profile.college === 'JHS' ? (
-                        <>
-                          <option value="Grade 7" className="text-black">Grade 7</option>
-                          <option value="Grade 8" className="text-black">Grade 8</option>
-                          <option value="Grade 9" className="text-black">Grade 9</option>
-                          <option value="Grade 10" className="text-black">Grade 10</option>
-                        </>
-                      ) : (
-                        <>
-                          <option value="Grade 11" className="text-black">Grade 11</option>
-                          <option value="Grade 12" className="text-black">Grade 12</option>
-                        </>
-                      )}
-                    </select>
-                  </div>
-                )}
+                <div>
+                  <label className="text-white/60 text-sm block mb-2">Grade/Year Level</label>
+                  <select 
+                    value={profile.gradeLevel || ""} 
+                    onChange={(e) => updateProfile('gradeLevel', e.target.value)} 
+                    className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                  >
+                    <option value="" disabled className="text-black">Select Level</option>
+                    {profile.college === 'JHS' ? (
+                      <>
+                        <option value="Grade 7" className="text-black">Grade 7</option>
+                        <option value="Grade 8" className="text-black">Grade 8</option>
+                        <option value="Grade 9" className="text-black">Grade 9</option>
+                        <option value="Grade 10" className="text-black">Grade 10</option>
+                      </>
+                    ) : profile.college === 'SHS' ? (
+                      <>
+                        <option value="Grade 11" className="text-black">Grade 11</option>
+                        <option value="Grade 12" className="text-black">Grade 12</option>
+                      </>
+                    ) : profile.college === 'College' ? (
+                      <>
+                        <option value="1st Year" className="text-black">1st Year</option>
+                        <option value="2nd Year" className="text-black">2nd Year</option>
+                        <option value="3rd Year" className="text-black">3rd Year</option>
+                        <option value="4th Year" className="text-black">4th Year</option>
+                      </>
+                    ) : null}
+                  </select>
+                </div>
                 <div>
                   <label className="text-white/60 text-sm block mb-2">Course / Strand</label>
                   {profile.college === 'JHS' ? (

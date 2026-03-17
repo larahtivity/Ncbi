@@ -25,6 +25,7 @@ export default function TeacherMyClasses() {
     email: "",
     idNumber: "",
     college: "",
+    gradeLevel: "",
     course: "",
     semester: ""
   });
@@ -95,6 +96,7 @@ export default function TeacherMyClasses() {
       role: "student",
       idNumber: newStudent.idNumber,
       college: newStudent.college,
+      gradeLevel: newStudent.gradeLevel,
       course: newStudent.course,
       semester: newStudent.semester,
       manuallyAdded: true
@@ -114,7 +116,7 @@ export default function TeacherMyClasses() {
     toast({ title: "Student Added", description: `${newStudent.name} has been added successfully.` });
     
     // Reset form and reload list
-    setNewStudent({ name: "", email: "", idNumber: "", college: "", course: "", semester: "" });
+    setNewStudent({ name: "", email: "", idNumber: "", college: "", gradeLevel: "", course: "", semester: "" });
     setShowAddForm(false);
     loadStudents();
   };
@@ -250,13 +252,46 @@ export default function TeacherMyClasses() {
                                 <label className="text-white/60 text-xs">Education Type</label>
                                 <select 
                                     value={newStudent.college} 
-                                    onChange={e => setNewStudent({...newStudent, college: e.target.value, course: "", semester: ""})}
+                                    onChange={e => setNewStudent({...newStudent, college: e.target.value, gradeLevel: "", course: "", semester: ""})}
                                     className="w-full glass-input h-10 px-3 bg-black/40 text-white"
                                 >
                                     <option value="" className="text-black">Select Type</option>
                                     <option value="JHS" className="text-black">JHS</option>
                                     <option value="SHS" className="text-black">SHS</option>
                                     <option value="College" className="text-black">College</option>
+                                </select>
+                            </div>
+                            <div className="space-y-2">
+                                <label className="text-white/60 text-xs">Grade/Year Level</label>
+                                <select 
+                                    value={newStudent.gradeLevel} 
+                                    onChange={e => setNewStudent({...newStudent, gradeLevel: e.target.value})}
+                                    className="w-full glass-input h-10 px-3 bg-black/40 text-white"
+                                    disabled={!newStudent.college}
+                                >
+                                    <option value="" className="text-black">Select Level</option>
+                                    {newStudent.college === 'JHS' && (
+                                      <>
+                                        <option value="Grade 7" className="text-black">Grade 7</option>
+                                        <option value="Grade 8" className="text-black">Grade 8</option>
+                                        <option value="Grade 9" className="text-black">Grade 9</option>
+                                        <option value="Grade 10" className="text-black">Grade 10</option>
+                                      </>
+                                    )}
+                                    {newStudent.college === 'SHS' && (
+                                      <>
+                                        <option value="Grade 11" className="text-black">Grade 11</option>
+                                        <option value="Grade 12" className="text-black">Grade 12</option>
+                                      </>
+                                    )}
+                                    {newStudent.college === 'College' && (
+                                      <>
+                                        <option value="1st Year" className="text-black">1st Year</option>
+                                        <option value="2nd Year" className="text-black">2nd Year</option>
+                                        <option value="3rd Year" className="text-black">3rd Year</option>
+                                        <option value="4th Year" className="text-black">4th Year</option>
+                                      </>
+                                    )}
                                 </select>
                             </div>
                             <div className="space-y-2">
@@ -338,6 +373,7 @@ export default function TeacherMyClasses() {
                                 
                                 <div className="space-y-1">
                                     {student.college && <p className="text-xs text-white/80"><span className="text-white/40">Type:</span> {student.college}</p>}
+                                    {student.gradeLevel && <p className="text-xs text-white/80"><span className="text-white/40">Level:</span> {student.gradeLevel}</p>}
                                     {student.course && <p className="text-xs text-white/80"><span className="text-white/40">Course:</span> {student.course}</p>}
                                     {student.semester && <p className="text-xs text-white/80"><span className="text-white/40">Period:</span> {student.semester}</p>}
                                 </div>
