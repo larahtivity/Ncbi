@@ -7,8 +7,12 @@ import { ArrowLeft, GraduationCap } from "lucide-react";
 
 export default function StudentGrades() {
   const [grades] = useState(() => {
-    const saved = localStorage.getItem("student_grades");
-    return saved ? JSON.parse(saved) : [];
+    const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
+    const saved = localStorage.getItem(`student_grades_${currentUser.email}`);
+    if (saved) return JSON.parse(saved);
+    // Fallback for older mockups
+    const oldSaved = localStorage.getItem("student_grades");
+    return oldSaved ? JSON.parse(oldSaved) : [];
   });
 
   return (

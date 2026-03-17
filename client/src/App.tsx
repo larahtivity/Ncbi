@@ -10,6 +10,7 @@ import StudentDashboard from "@/pages/StudentDashboard";
 import StudentProfile from "@/pages/StudentProfile";
 import StudentGrades from "@/pages/StudentGrades";
 import StudentAttendance from "@/pages/StudentAttendance";
+import StudentSchedule from "@/pages/StudentSchedule";
 import TeacherDashboard from "@/pages/TeacherDashboard";
 import TeacherProfile from "@/pages/TeacherProfile";
 import TeacherGradeManagement from "@/pages/TeacherGradeManagement";
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/student-profile" component={StudentProfile}/>
       <Route path="/student-grades" component={StudentGrades}/>
       <Route path="/student-attendance" component={StudentAttendance}/>
+      <Route path="/student-schedule" component={StudentSchedule}/>
       <Route path="/teacher-dashboard" component={TeacherDashboard}/>
       <Route path="/teacher-profile" component={TeacherProfile}/>
       <Route path="/teacher-grade-management" component={TeacherGradeManagement}/>

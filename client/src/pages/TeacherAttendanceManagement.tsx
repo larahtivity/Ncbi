@@ -10,48 +10,73 @@ import { ArrowLeft, Save, Plus, Trash2 } from "lucide-react";
 export default function TeacherAttendanceManagement() {
   const { toast } = useToast();
   const [students, setStudents] = useState(() => {
-    const saved = localStorage.getItem("teacher_students");
-    return saved ? JSON.parse(saved) : [];
+    const allUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+    const onlyStudents = allUsers.filter((u: any) => u.role === "student").map((student: any) => {
+        const savedProfile = localStorage.getItem(`student_profile_${student.email}`);
+        if (savedProfile) {
+            return { ...student, ...JSON.parse(savedProfile), attendance: student.attendance || [] };
+        }
+        return { ...student, attendance: student.attendance || [] };
+    });
+    
+    const savedAttendance = localStorage.getItem("teacher_students_attendance");
+    if (savedAttendance) {
+        const parsedAttendance = JSON.parse(savedAttendance);
+        return onlyStudents.map((s: any) => {
+            const savedStudent = parsedAttendance.find((p: any) => p.email === s.email);
+            return savedStudent ? { ...s, attendance: savedStudent.attendance } : s;
+        });
+    }
+
+    return onlyStudents;
   });
 
-  const addAttendanceToStudent = (studentId: number) => {
-    const updatedStudents = students.map(s => 
-      s.id === studentId 
+  const addAttendanceToStudent = (studentEmail: string) => {
+    const updatedStudents = students.map((s: any) => 
+      s.email === studentEmail 
         ? { ...s, attendance: [...(s.attendance || []), { id: Math.random(), subject: "", present: "", total: "" }] }
         : s
     );
     setStudents(updatedStudents);
-    localStorage.setItem("teacher_students", JSON.stringify(updatedStudents));
   };
 
-  const updateStudentAttendance = (studentId: number, attendanceId: number, field: string, value: string) => {
-    const updatedStudents = students.map(s =>
-      s.id === studentId
+  const updateStudentAttendance = (studentEmail: string, attendanceId: number, field: string, value: string) => {
+    const updatedStudents = students.map((s: any) =>
+      s.email === studentEmail
         ? { 
             ...s, 
-            attendance: (s.attendance || []).map(a => a.id === attendanceId ? { ...a, [field]: value } : a)
+            attendance: (s.attendance || []).map((a: any) => a.id === attendanceId ? { ...a, [field]: value } : a)
           }
         : s
     );
     setStudents(updatedStudents);
-    localStorage.setItem("teacher_students", JSON.stringify(updatedStudents));
   };
 
-  const removeStudentAttendance = (studentId: number, attendanceId: number) => {
-    const updatedStudents = students.map(s =>
-      s.id === studentId
-        ? { ...s, attendance: (s.attendance || []).filter(a => a.id !== attendanceId) }
+  const removeStudentAttendance = (studentEmail: string, attendanceId: number) => {
+    const updatedStudents = students.map((s: any) =>
+      s.email === studentEmail
+        ? { ...s, attendance: (s.attendance || []).filter((a: any) => a.id !== attendanceId) }
         : s
     );
     setStudents(updatedStudents);
-    localStorage.setItem("teacher_students", JSON.stringify(updatedStudents));
   };
 
   const handleSave = () => {
-    localStorage.setItem("teacher_students", JSON.stringify(students));
+    localStorage.setItem("teacher_students_attendance", JSON.stringify(students));
+    
+    // Sync to student specific profiles
+    students.forEach((student: any) => {
+        localStorage.setItem(`student_attendance_${student.email}`, JSON.stringify(student.attendance || []));
+        
+        // Update old generic key as fallback for old accounts
+        if (students.length > 0 && student.email === students[0].email) {
+            localStorage.setItem("student_attendance", JSON.stringify(student.attendance || []));
+        }
+    });
+
     toast({ 
       title: "Attendance Saved", 
-      description: "All student attendance records have been saved successfully." 
+      description: "All student attendance records have been saved successfully and synced to students." 
     });
   };
 
@@ -78,14 +103,14 @@ export default function TeacherAttendanceManagement() {
           </Card>
         ) : (
           <div className="space-y-6">
-            {students.map(student => (
-              <Card key={student.id} className="glass-panel border-0 rounded-3xl overflow-hidden shadow-xl">
+            {students.map((student: any) => (
+              <Card key={student.email} className="glass-panel border-0 rounded-3xl overflow-hidden shadow-xl">
                 <CardHeader className="border-b border-white/10 bg-white/5 p-6 flex flex-row items-center justify-between">
                   <div>
                     <CardTitle className="text-white">{student.name || "Unnamed Student"}</CardTitle>
                     <p className="text-white/60 text-sm">ID: {student.idNumber || "No ID"}</p>
                   </div>
-                  <Button onClick={() => addAttendanceToStudent(student.id)} className="glass-button px-4 rounded-lg text-sm font-bold">
+                  <Button onClick={() => addAttendanceToStudent(student.email)} className="glass-button px-4 rounded-lg text-sm font-bold">
                     <Plus size={16} className="mr-1" /> Add Record
                   </Button>
                 </CardHeader>
@@ -94,18 +119,18 @@ export default function TeacherAttendanceManagement() {
                     <p className="text-white/40 italic text-center py-8">No attendance records for this student</p>
                   ) : (
                     <div className="space-y-3">
-                      {student.attendance.map(record => (
+                      {student.attendance.map((record: any) => (
                         <div key={record.id} className="bg-white/5 rounded-xl p-4 grid grid-cols-12 gap-3 items-end border border-white/10">
                           <Input 
                             value={record.subject}
-                            onChange={(e) => updateStudentAttendance(student.id, record.id, 'subject', e.target.value)}
+                            onChange={(e) => updateStudentAttendance(student.email, record.id, 'subject', e.target.value)}
                             placeholder="Subject"
                             className="glass-input h-10 text-sm col-span-5"
                           />
                           <Input 
                             type="number"
                             value={record.present}
-                            onChange={(e) => updateStudentAttendance(student.id, record.id, 'present', e.target.value)}
+                            onChange={(e) => updateStudentAttendance(student.email, record.id, 'present', e.target.value)}
                             placeholder="Present"
                             className="glass-input h-10 text-sm col-span-2"
                           />
@@ -113,11 +138,11 @@ export default function TeacherAttendanceManagement() {
                             <Input 
                               type="number"
                               value={record.total}
-                              onChange={(e) => updateStudentAttendance(student.id, record.id, 'total', e.target.value)}
+                              onChange={(e) => updateStudentAttendance(student.email, record.id, 'total', e.target.value)}
                               placeholder="Total"
                               className="glass-input h-10 text-sm flex-1"
                             />
-                            <Button onClick={() => removeStudentAttendance(student.id, record.id)} variant="ghost" className="text-red-400 hover:text-red-300 hover:bg-red-400/10 p-2 rounded-lg">
+                            <Button onClick={() => removeStudentAttendance(student.email, record.id)} variant="ghost" className="text-red-400 hover:text-red-300 hover:bg-red-400/10 p-2 rounded-lg">
                               <Trash2 size={16} />
                             </Button>
                           </div>

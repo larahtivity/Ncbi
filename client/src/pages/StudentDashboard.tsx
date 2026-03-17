@@ -60,7 +60,19 @@ export default function StudentDashboard() {
             </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Link href="/student-schedule">
+            <Card className="glass-panel border-0 rounded-2xl overflow-hidden shadow-xl cursor-pointer hover:shadow-2xl hover:bg-white/15 transition-all h-full">
+              <CardContent className="p-8 flex flex-col items-center justify-center text-center space-y-4">
+                <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center">
+                  <Calendar size={32} className="text-white" />
+                </div>
+                <h2 className="text-xl font-bold text-white">Class Schedule</h2>
+                <p className="text-white/60 text-sm">View your class schedule</p>
+              </CardContent>
+            </Card>
+          </Link>
+
           <Link href="/student-grades">
             <Card className="glass-panel border-0 rounded-2xl overflow-hidden shadow-xl cursor-pointer hover:shadow-2xl hover:bg-white/15 transition-all h-full">
               <CardContent className="p-8 flex flex-col items-center justify-center text-center space-y-4">

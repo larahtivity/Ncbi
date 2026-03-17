@@ -7,8 +7,12 @@ import { ArrowLeft, Calendar } from "lucide-react";
 
 export default function StudentAttendance() {
   const [attendance] = useState(() => {
-    const saved = localStorage.getItem("student_attendance");
-    return saved ? JSON.parse(saved) : [];
+    const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
+    const saved = localStorage.getItem(`student_attendance_${currentUser.email}`);
+    if (saved) return JSON.parse(saved);
+    // Fallback
+    const oldSaved = localStorage.getItem("student_attendance");
+    return oldSaved ? JSON.parse(oldSaved) : [];
   });
 
   return (

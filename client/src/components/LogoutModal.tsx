@@ -26,13 +26,14 @@ export function LogoutModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
             <h2 className="text-2xl font-bold text-white mb-2">Logging out...</h2>
             <div className="text-6xl font-display font-bold text-red-500 animate-pulse">{countdown}</div>
             <p className="text-white/60">Please wait</p>
+            <Button onClick={() => setIsLoggingOut(false)} variant="ghost" className="mt-4 text-white/70 hover:text-white border border-white/10 w-full">Cancel</Button>
           </div>
         ) : (
           <>
             <h2 className="text-2xl font-bold text-white mb-4">Confirm Logout</h2>
             <div className="bg-red-500/20 border border-red-500/30 p-4 rounded-xl mb-6">
               <p className="text-red-100 text-sm font-medium">
-                When you log out, your data is not permanently saved because this is a localhost project.
+                When you log out, your data is not permanently saved because this is a localhost project. &lt;/yushi&gt;
               </p>
             </div>
             <div className="flex gap-3 justify-center">
