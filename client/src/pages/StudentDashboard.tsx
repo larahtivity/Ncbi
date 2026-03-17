@@ -4,8 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, User, GraduationCap, Calendar } from "lucide-react";
 import { useState } from "react";
+import { LogoutModal } from "@/components/LogoutModal";
 
 export default function StudentDashboard() {
+  const [showLogout, setShowLogout] = useState(false);
   const [profile] = useState(() => {
     const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
     const savedProfile = localStorage.getItem(`student_profile_${currentUser.email}`);
@@ -14,13 +16,12 @@ export default function StudentDashboard() {
 
   return (
     <GlassContainer>
+      <LogoutModal isOpen={showLogout} onClose={() => setShowLogout(false)} />
       <header className="p-6 flex justify-between items-center border-b border-white/10">
         <div className="flex items-center gap-4">
-            <Link href="/">
-            <Button variant="ghost" className="glass-button-outline gap-2 rounded-lg">
+            <Button onClick={() => setShowLogout(true)} variant="ghost" className="glass-button-outline gap-2 rounded-lg">
                 <ArrowLeft size={18} /> Logout
             </Button>
-            </Link>
             <div className="flex items-center gap-3 glass-panel px-4 py-2 rounded-full hidden sm:flex">
                 <div className="w-8 h-8 rounded-full overflow-hidden bg-white/20">
                     {profile.photo ? <img src={profile.photo} alt="Profile" className="w-full h-full object-cover" /> : <User size={20} className="m-1.5 text-white/70" />}
@@ -46,9 +47,12 @@ export default function StudentDashboard() {
                 <div>
                     <h2 className="text-3xl font-bold text-white mb-1">{profile.name}</h2>
                     <p className="text-white/80 font-medium mb-2">{profile.idNumber || "No ID Set"}</p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 mt-2">
                         <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-white font-medium border border-white/10">Campus: {profile.campus || "NCBII Talibon"}</span>
                         <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-white font-medium border border-white/10">{profile.college || "Type: Not Set"}</span>
+                        {(profile.college === 'JHS' || profile.college === 'SHS') && profile.gradeLevel && (
+                          <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-white font-medium border border-white/10">{profile.gradeLevel}</span>
+                        )}
                         <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-white font-medium border border-white/10">{profile.course || "Course: Not Set"}</span>
                         <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-white font-medium border border-white/10">{profile.semester || "Semester: Not Set"}</span>
                     </div>

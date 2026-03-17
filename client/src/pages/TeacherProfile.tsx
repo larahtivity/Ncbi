@@ -23,7 +23,8 @@ export default function TeacherProfile() {
       email: currentUser.email || "",
       employeeId: currentUser.idNumber || "",
       department: "",
-      specialization: "",
+      course: "",
+      subject: "",
       officeLocation: "",
       phone: "",
       photo: null
@@ -54,9 +55,25 @@ export default function TeacherProfile() {
   };
 
   const updateProfile = (field: string, value: string) => {
+    const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
     const updated = { ...profile, [field]: value };
     setProfile(updated);
-    localStorage.setItem("teacher_profile", JSON.stringify(updated));
+    localStorage.setItem(`teacher_profile_${currentUser.email}`, JSON.stringify(updated));
+
+    const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+    const updatedUsers = storedUsers.map((u: any) => u.email === currentUser.email ? { ...u, profile: updated } : u);
+    localStorage.setItem("ncbii_users", JSON.stringify(updatedUsers));
+  };
+
+  const updateMultipleFields = (updates: any) => {
+    const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
+    const updated = { ...profile, ...updates };
+    setProfile(updated);
+    localStorage.setItem(`teacher_profile_${currentUser.email}`, JSON.stringify(updated));
+
+    const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+    const updatedUsers = storedUsers.map((u: any) => u.email === currentUser.email ? { ...u, profile: updated } : u);
+    localStorage.setItem("ncbii_users", JSON.stringify(updatedUsers));
   };
 
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -64,9 +81,15 @@ export default function TeacherProfile() {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
+        const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
         const updated = { ...profile, photo: reader.result };
         setProfile(updated);
-        localStorage.setItem("teacher_profile", JSON.stringify(updated));
+        localStorage.setItem(`teacher_profile_${currentUser.email}`, JSON.stringify(updated));
+        
+        const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+        const updatedUsers = storedUsers.map((u: any) => u.email === currentUser.email ? { ...u, profile: updated } : u);
+        localStorage.setItem("ncbii_users", JSON.stringify(updatedUsers));
+        
         toast({ title: "Photo updated", description: "Your profile photo has been saved." });
       };
       reader.readAsDataURL(file);
@@ -74,7 +97,18 @@ export default function TeacherProfile() {
   };
 
   const handleSave = () => {
-    localStorage.setItem("teacher_profile", JSON.stringify(profile));
+    const currentUser = JSON.parse(localStorage.getItem("current_user") || "{}");
+    localStorage.setItem(`teacher_profile_${currentUser.email}`, JSON.stringify(profile));
+    
+    currentUser.department = profile.department;
+    currentUser.course = profile.course;
+    currentUser.subject = profile.subject;
+    localStorage.setItem("current_user", JSON.stringify(currentUser));
+    
+    const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
+    const updatedUsers = storedUsers.map((u: any) => u.email === currentUser.email ? { ...u, profile: profile, department: profile.department, course: profile.course, subject: profile.subject } : u);
+    localStorage.setItem("ncbii_users", JSON.stringify(updatedUsers));
+
     toast({ title: "Profile Saved", description: "Your profile has been updated successfully." });
   };
 
@@ -127,11 +161,35 @@ export default function TeacherProfile() {
                 </div>
                 <div>
                   <label className="text-white/60 text-sm block mb-2">Department</label>
-                  <Input value={profile.department} onChange={(e) => updateProfile('department', e.target.value)} placeholder="Department" className="glass-input h-12 rounded-lg" />
+                  <select 
+                    value={profile.department || ""} 
+                    onChange={(e) => updateMultipleFields({ department: e.target.value, course: '' })} 
+                    className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                  >
+                    <option value="" disabled className="text-black">Select Department</option>
+                    <option value="JHS" className="text-black">Junior High School (JHS)</option>
+                    <option value="SHS" className="text-black">Senior High School (SHS)</option>
+                    <option value="College" className="text-black">College</option>
+                  </select>
                 </div>
+                {profile.department === 'College' && (
+                  <div>
+                    <label className="text-white/60 text-sm block mb-2">College Course</label>
+                    <select 
+                      value={profile.course || ""} 
+                      onChange={(e) => updateProfile('course', e.target.value)} 
+                      className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                    >
+                      <option value="" disabled className="text-black">Select Course</option>
+                      <option value="BSIS" className="text-black">BSIS</option>
+                      <option value="BTLED" className="text-black">BTLED</option>
+                      <option value="DIT" className="text-black">DIT</option>
+                    </select>
+                  </div>
+                )}
                 <div>
-                  <label className="text-white/60 text-sm block mb-2">Specialization</label>
-                  <Input value={profile.specialization} onChange={(e) => updateProfile('specialization', e.target.value)} placeholder="Area of specialization" className="glass-input h-12 rounded-lg" />
+                  <label className="text-white/60 text-sm block mb-2">Subject Handling</label>
+                  <Input value={profile.subject || profile.specialization || ""} onChange={(e) => updateProfile('subject', e.target.value)} placeholder="e.g. Programming 1" className="glass-input h-12 rounded-lg" />
                 </div>
                 <div>
                   <label className="text-white/60 text-sm block mb-2">Office Location</label>

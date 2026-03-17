@@ -24,6 +24,7 @@ export default function StudentProfile() {
       idNumber: currentUser.idNumber || "",
       campus: "NCBII Talibon",
       college: "",
+      gradeLevel: "",
       course: "",
       learningModality: "",
       curriculum: "",
@@ -104,12 +105,13 @@ export default function StudentProfile() {
     
     // Make sure we update the current user object with the latest profile fields
     currentUser.college = profile.college;
+    currentUser.gradeLevel = profile.gradeLevel;
     currentUser.course = profile.course;
     currentUser.semester = profile.semester;
     localStorage.setItem("current_user", JSON.stringify(currentUser));
     
     const storedUsers = JSON.parse(localStorage.getItem("ncbii_users") || "[]");
-    const updatedUsers = storedUsers.map((u: any) => u.email === currentUser.email ? { ...u, profile: profile, college: profile.college, course: profile.course, semester: profile.semester } : u);
+    const updatedUsers = storedUsers.map((u: any) => u.email === currentUser.email ? { ...u, profile: profile, college: profile.college, gradeLevel: profile.gradeLevel, course: profile.course, semester: profile.semester } : u);
     localStorage.setItem("ncbii_users", JSON.stringify(updatedUsers));
     
     toast({ title: "Profile Saved", description: "Your profile has been updated successfully." });
@@ -173,6 +175,7 @@ export default function StudentProfile() {
                     onChange={(e) => {
                       updateMultipleFields({
                         college: e.target.value,
+                        gradeLevel: '',
                         course: '',
                         semester: ''
                       });
@@ -185,6 +188,31 @@ export default function StudentProfile() {
                     <option value="College" className="text-black">College</option>
                   </select>
                 </div>
+                {(profile.college === 'JHS' || profile.college === 'SHS') && (
+                  <div>
+                    <label className="text-white/60 text-sm block mb-2">Grade Level</label>
+                    <select 
+                      value={profile.gradeLevel || ""} 
+                      onChange={(e) => updateProfile('gradeLevel', e.target.value)} 
+                      className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
+                    >
+                      <option value="" disabled className="text-black">Select Grade</option>
+                      {profile.college === 'JHS' ? (
+                        <>
+                          <option value="Grade 7" className="text-black">Grade 7</option>
+                          <option value="Grade 8" className="text-black">Grade 8</option>
+                          <option value="Grade 9" className="text-black">Grade 9</option>
+                          <option value="Grade 10" className="text-black">Grade 10</option>
+                        </>
+                      ) : (
+                        <>
+                          <option value="Grade 11" className="text-black">Grade 11</option>
+                          <option value="Grade 12" className="text-black">Grade 12</option>
+                        </>
+                      )}
+                    </select>
+                  </div>
+                )}
                 <div>
                   <label className="text-white/60 text-sm block mb-2">Course / Strand</label>
                   {profile.college === 'JHS' ? (
