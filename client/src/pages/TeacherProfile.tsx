@@ -167,8 +167,6 @@ export default function TeacherProfile() {
                     className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
                   >
                     <option value="" disabled className="text-black">Select Department</option>
-                    <option value="JHS" className="text-black">Junior High School (JHS)</option>
-                    <option value="SHS" className="text-black">Senior High School (SHS)</option>
                     <option value="College" className="text-black">College</option>
                   </select>
                 </div>

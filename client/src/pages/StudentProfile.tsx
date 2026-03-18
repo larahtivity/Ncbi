@@ -183,8 +183,6 @@ export default function StudentProfile() {
                     className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
                   >
                     <option value="" disabled className="text-black">Select Type</option>
-                    <option value="JHS" className="text-black">Junior High School (JHS)</option>
-                    <option value="SHS" className="text-black">Senior High School (SHS)</option>
                     <option value="College" className="text-black">College</option>
                   </select>
                 </div>
@@ -196,19 +194,7 @@ export default function StudentProfile() {
                     className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
                   >
                     <option value="" disabled className="text-black">Select Level</option>
-                    {profile.college === 'JHS' ? (
-                      <>
-                        <option value="Grade 7" className="text-black">Grade 7</option>
-                        <option value="Grade 8" className="text-black">Grade 8</option>
-                        <option value="Grade 9" className="text-black">Grade 9</option>
-                        <option value="Grade 10" className="text-black">Grade 10</option>
-                      </>
-                    ) : profile.college === 'SHS' ? (
-                      <>
-                        <option value="Grade 11" className="text-black">Grade 11</option>
-                        <option value="Grade 12" className="text-black">Grade 12</option>
-                      </>
-                    ) : profile.college === 'College' ? (
+                    {profile.college === 'College' ? (
                       <>
                         <option value="1st Year" className="text-black">1st Year</option>
                         <option value="2nd Year" className="text-black">2nd Year</option>
@@ -220,21 +206,7 @@ export default function StudentProfile() {
                 </div>
                 <div>
                   <label className="text-white/60 text-sm block mb-2">Course / Strand</label>
-                  {profile.college === 'JHS' ? (
-                    <Input disabled value="N/A" className="glass-input h-12 rounded-lg opacity-50 cursor-not-allowed" />
-                  ) : profile.college === 'SHS' ? (
-                    <select 
-                      value={profile.course || ""} 
-                      onChange={(e) => updateProfile('course', e.target.value)} 
-                      className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
-                    >
-                      <option value="" disabled className="text-black">Select Strand</option>
-                      <option value="TVL-ICT" className="text-black">TVL-ICT</option>
-                      <option value="STEM" className="text-black">STEM</option>
-                      <option value="HUMMS" className="text-black">HUMMS</option>
-                      <option value="Other" className="text-black">Other</option>
-                    </select>
-                  ) : profile.college === 'College' ? (
+                  {profile.college === 'College' ? (
                     <select 
                       value={profile.course || ""} 
                       onChange={(e) => updateProfile('course', e.target.value)} 
@@ -248,28 +220,10 @@ export default function StudentProfile() {
                   ) : (
                     <Input disabled value="Select Education Type First" className="glass-input h-12 rounded-lg opacity-50 cursor-not-allowed" />
                   )}
-                  {profile.college === 'SHS' && profile.course === 'Other' && (
-                    <Input 
-                      className="glass-input h-12 rounded-lg mt-2" 
-                      placeholder="Please specify your strand" 
-                    />
-                  )}
                 </div>
                 <div>
                   <label className="text-white/60 text-sm block mb-2">Semester</label>
-                  {(profile.college === 'JHS' || profile.college === 'SHS') ? (
-                    <select 
-                      value={profile.semester || ""} 
-                      onChange={(e) => updateProfile('semester', e.target.value)} 
-                      className="w-full bg-black/40 backdrop-blur-md border border-white/20 text-white focus:bg-black/60 focus:ring-2 focus:ring-white/30 transition-all duration-300 h-12 rounded-lg px-4"
-                    >
-                      <option value="" disabled className="text-black">Select Grading Period</option>
-                      <option value="1st" className="text-black">1st Grading</option>
-                      <option value="2nd" className="text-black">2nd Grading</option>
-                      <option value="3rd" className="text-black">3rd Grading</option>
-                      <option value="4th" className="text-black">4th Grading</option>
-                    </select>
-                  ) : profile.college === 'College' ? (
+                  {profile.college === 'College' ? (
                     <select 
                       value={profile.semester || ""} 
                       onChange={(e) => updateProfile('semester', e.target.value)} 

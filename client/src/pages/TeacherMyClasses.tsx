@@ -81,11 +81,9 @@ export default function TeacherMyClasses() {
     }
 
     const hasSearch = !!search;
-    const isJHSClass = filterCollege === 'JHS' && filterGradeLevel && filterSemester;
-    const isSHSClass = filterCollege === 'SHS' && filterGradeLevel && filterCourse && filterSemester;
     const isCollegeClass = filterCollege === 'College' && filterCourse && filterGradeLevel && filterSemester;
     
-    const isValidClassSelected = isJHSClass || isSHSClass || isCollegeClass;
+    const isValidClassSelected = isCollegeClass;
 
     // Only show students if a complete class is selected or they are actively searching
     if (!hasSearch && !isValidClassSelected) {
@@ -181,8 +179,6 @@ export default function TeacherMyClasses() {
                     className="glass-input h-11 px-3 appearance-none bg-black/40 text-white"
                 >
                     <option value="" className="text-black">All Education Types</option>
-                    <option value="JHS" className="text-black">JHS</option>
-                    <option value="SHS" className="text-black">SHS</option>
                     <option value="College" className="text-black">College</option>
                 </select>
 
@@ -193,20 +189,6 @@ export default function TeacherMyClasses() {
                     disabled={!filterCollege}
                 >
                     <option value="" className="text-black">All Year/Grades</option>
-                    {filterCollege === "JHS" && (
-                        <>
-                            <option value="Grade 7" className="text-black">Grade 7</option>
-                            <option value="Grade 8" className="text-black">Grade 8</option>
-                            <option value="Grade 9" className="text-black">Grade 9</option>
-                            <option value="Grade 10" className="text-black">Grade 10</option>
-                        </>
-                    )}
-                    {filterCollege === "SHS" && (
-                        <>
-                            <option value="Grade 11" className="text-black">Grade 11</option>
-                            <option value="Grade 12" className="text-black">Grade 12</option>
-                        </>
-                    )}
                     {filterCollege === "College" && (
                         <>
                             <option value="1st Year" className="text-black">1st Year</option>
@@ -221,16 +203,9 @@ export default function TeacherMyClasses() {
                     value={filterCourse}
                     onChange={(e) => setFilterCourse(e.target.value)}
                     className="glass-input h-11 px-3 appearance-none bg-black/40 text-white"
-                    disabled={!filterCollege || filterCollege === "JHS"}
+                    disabled={!filterCollege}
                 >
-                    <option value="" className="text-black">All Courses/Strands</option>
-                    {filterCollege === "SHS" && (
-                        <>
-                            <option value="TVL-ICT" className="text-black">TVL-ICT</option>
-                            <option value="STEM" className="text-black">STEM</option>
-                            <option value="HUMMS" className="text-black">HUMMS</option>
-                        </>
-                    )}
+                    <option value="" className="text-black">All Courses</option>
                     {filterCollege === "College" && (
                         <>
                             <option value="BSIS" className="text-black">BSIS</option>
@@ -246,15 +221,7 @@ export default function TeacherMyClasses() {
                     className="glass-input h-11 px-3 appearance-none bg-black/40 text-white"
                     disabled={!filterCollege}
                 >
-                    <option value="" className="text-black">All Semesters/Grading</option>
-                    {(filterCollege === "JHS" || filterCollege === "SHS") && (
-                        <>
-                            <option value="1st" className="text-black">1st Grading</option>
-                            <option value="2nd" className="text-black">2nd Grading</option>
-                            <option value="3rd" className="text-black">3rd Grading</option>
-                            <option value="4th" className="text-black">4th Grading</option>
-                        </>
-                    )}
+                    <option value="" className="text-black">All Semesters</option>
                     {filterCollege === "College" && (
                         <>
                             <option value="1st" className="text-black">1st Semester</option>
@@ -304,13 +271,11 @@ export default function TeacherMyClasses() {
                                     className="w-full glass-input h-10 px-3 bg-black/40 text-white"
                                 >
                                     <option value="" className="text-black">Select Type</option>
-                                    <option value="JHS" className="text-black">JHS</option>
-                                    <option value="SHS" className="text-black">SHS</option>
                                     <option value="College" className="text-black">College</option>
                                 </select>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-white/60 text-xs">Grade/Year Level</label>
+                                <label className="text-white/60 text-xs">Year Level</label>
                                 <select 
                                     value={newStudent.gradeLevel} 
                                     onChange={e => setNewStudent({...newStudent, gradeLevel: e.target.value})}
@@ -318,20 +283,6 @@ export default function TeacherMyClasses() {
                                     disabled={!newStudent.college}
                                 >
                                     <option value="" className="text-black">Select Level</option>
-                                    {newStudent.college === 'JHS' && (
-                                      <>
-                                        <option value="Grade 7" className="text-black">Grade 7</option>
-                                        <option value="Grade 8" className="text-black">Grade 8</option>
-                                        <option value="Grade 9" className="text-black">Grade 9</option>
-                                        <option value="Grade 10" className="text-black">Grade 10</option>
-                                      </>
-                                    )}
-                                    {newStudent.college === 'SHS' && (
-                                      <>
-                                        <option value="Grade 11" className="text-black">Grade 11</option>
-                                        <option value="Grade 12" className="text-black">Grade 12</option>
-                                      </>
-                                    )}
                                     {newStudent.college === 'College' && (
                                       <>
                                         <option value="1st Year" className="text-black">1st Year</option>
@@ -343,21 +294,14 @@ export default function TeacherMyClasses() {
                                 </select>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-white/60 text-xs">Course/Strand</label>
+                                <label className="text-white/60 text-xs">Course</label>
                                 <select 
                                     value={newStudent.course} 
                                     onChange={e => setNewStudent({...newStudent, course: e.target.value})}
                                     className="w-full glass-input h-10 px-3 bg-black/40 text-white"
-                                    disabled={!newStudent.college || newStudent.college === "JHS"}
+                                    disabled={!newStudent.college}
                                 >
-                                    <option value="" className="text-black">Select Course/Strand</option>
-                                    {newStudent.college === "SHS" && (
-                                        <>
-                                            <option value="TVL-ICT" className="text-black">TVL-ICT</option>
-                                            <option value="STEM" className="text-black">STEM</option>
-                                            <option value="HUMMS" className="text-black">HUMMS</option>
-                                        </>
-                                    )}
+                                    <option value="" className="text-black">Select Course</option>
                                     {newStudent.college === "College" && (
                                         <>
                                             <option value="BSIS" className="text-black">BSIS</option>
@@ -368,7 +312,7 @@ export default function TeacherMyClasses() {
                                 </select>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-white/60 text-xs">Semester/Grading</label>
+                                <label className="text-white/60 text-xs">Semester</label>
                                 <select 
                                     value={newStudent.semester} 
                                     onChange={e => setNewStudent({...newStudent, semester: e.target.value})}
@@ -376,14 +320,6 @@ export default function TeacherMyClasses() {
                                     disabled={!newStudent.college}
                                 >
                                     <option value="" className="text-black">Select Period</option>
-                                    {(newStudent.college === "JHS" || newStudent.college === "SHS") && (
-                                        <>
-                                            <option value="1st" className="text-black">1st</option>
-                                            <option value="2nd" className="text-black">2nd</option>
-                                            <option value="3rd" className="text-black">3rd</option>
-                                            <option value="4th" className="text-black">4th</option>
-                                        </>
-                                    )}
                                     {newStudent.college === "College" && (
                                         <>
                                             <option value="1st" className="text-black">1st Sem</option>
@@ -438,14 +374,12 @@ export default function TeacherMyClasses() {
                     </Card>
                 ))
             ) : (!search && !(
-                (filterCollege === 'JHS' && filterGradeLevel && filterSemester) ||
-                (filterCollege === 'SHS' && filterGradeLevel && filterCourse && filterSemester) ||
                 (filterCollege === 'College' && filterGradeLevel && filterCourse && filterSemester)
             )) ? (
                 <div className="col-span-full py-12 text-center text-white/50 bg-black/20 rounded-2xl border border-white/5 border-dashed">
                     <BookOpen size={48} className="mx-auto mb-4 opacity-20" />
                     <p className="text-lg font-medium">Select a complete class to view students</p>
-                    <p className="text-sm">Choose Education Type, Year/Grade, Course/Strand, and Semester to load the roster.</p>
+                    <p className="text-sm">Choose Education Type, Year, Course, and Semester to load the roster.</p>
                 </div>
             ) : (
                 <div className="col-span-full py-12 text-center text-white/50 bg-black/20 rounded-2xl border border-white/5 border-dashed">
